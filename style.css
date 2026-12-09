@@ -36,7 +36,7 @@ h1 { margin: 0; font-size: clamp(1.45rem, 5vw, 2.8rem); line-height: 1.04; lette
 .zoom button { width: 40px; font-size: 1.18rem; line-height: 1; }
 nav { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: thin; padding: 2px 1px 7px; pointer-events: auto; }
 nav button { flex: 0 0 auto; background: var(--surface); color: #f8f6ef; border: 1px solid var(--line); border-radius: 8px; min-height: 39px; padding: 8px 12px; font-size: .83rem; }
-nav button[aria-current="true"] { background: var(--accent); color: #17200b; border-color: var(--accent); font-weight: 650; }
+nav button[aria-current="true"] { background: #f6d76a; color: #17200b; border-color: #f6d76a; font-weight: 650; }
 .footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 12px; margin: 4px 0 0; font-size: .72rem; color: #e0e1d1; }
 @media (max-width: 480px) {
   header { padding-top: 12px; }

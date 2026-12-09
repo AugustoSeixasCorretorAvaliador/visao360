@@ -331,7 +331,7 @@ canvas.addEventListener('webglcontextlost', event => {
 
 try {
   renderer = createRenderer();
-  void goTo(scenes[0]);
+  void goTo(sceneById.get(sceneButtonOrder[0]));
 } catch (error) {
   console.error(error);
   status.textContent = 'O visualizador precisa de um navegador com WebGL habilitado.';
