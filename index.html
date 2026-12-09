@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="icons/maren-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/maren-192.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=visita">
+  <link rel="stylesheet" href="style.css?v=oportunidade">
   <script defer src="scenes.js"></script>
   <script defer src="viewer.js?v=materiais"></script>
 </head>
@@ -34,16 +34,11 @@
         <button type="button" id="open-book" aria-haspopup="dialog">E-book</button>
         <button type="button" data-info-dialog="maren-ficha" aria-haspopup="dialog">Ficha técnica</button>
         <button type="button" data-info-dialog="maren-localizacao" aria-haspopup="dialog">Localização</button>
-        <button type="button" data-info-dialog="maren-premio" aria-haspopup="dialog">Prêmio ADEMI 2025</button>
-      </div>
-      <aside class="visit-promo" aria-label="Visita ao Maren em 12 de dezembro">
-        <div>
-          <strong>Últimas unidades a preços de oportunidade</strong>
-          <p>2 quartos a partir de R$ 810 mil · <time datetime="2026-12-12">Sábado, 12/12/2026</time></p>
-          <small>Preços e disponibilidade sujeitos a confirmação.</small>
+        <div class="visit-actions">
+          <button type="button" data-info-dialog="maren-premio" aria-haspopup="dialog">Prêmio ADEMI 2025</button>
+          <button class="visit-opportunity" type="button" data-info-dialog="maren-visita" aria-haspopup="dialog">Oportunidade · 12/12</button>
         </div>
-        <a href="https://wa.me/5521985653880?text=Ol%C3%A1%2C%20Augusto!%20Gostaria%20de%20agendar%20uma%20visita%20ao%20Maren%20em%2012%2F12%2F2026%20e%20conhecer%20as%20unidades%20dispon%C3%ADveis." target="_blank" rel="noopener">Venha visitar!</a>
-      </aside>
+      </div>
     </header>
     <section class="controls" aria-label="Controles do passeio">
       <div class="scene-line">
@@ -125,6 +120,21 @@
       <p class="info-highlight">Maren by RAMABE, vencedor na categoria Luxo Pequeno Porte.</p>
       <img class="award-art" src="materiais/premio-ademi-2025.webp" width="1080" height="1350" loading="lazy"
            alt="Arte da RAMABE divulgando o prêmio Luxo Pequeno Porte de 2025 para o Maren">
+    </dialog>
+    <dialog id="maren-visita" class="maren-info-dialog" aria-labelledby="maren-visita-title">
+      <div class="video-heading">
+        <h2 id="maren-visita-title">Últimas unidades a preços de oportunidade</h2>
+        <form method="dialog" class="actions">
+          <button type="submit" autofocus>Fechar</button>
+        </form>
+      </div>
+        <div class="visit-promo">
+        <div>
+          <p>2 quartos a partir de R$ 810 mil · <time datetime="2026-12-12">Sábado, 12/12/2026</time></p>
+          <small>Preços e disponibilidade sujeitos a confirmação.</small>
+        </div>
+        <a href="https://wa.me/5521985653880?text=Ol%C3%A1%2C%20Augusto!%20Gostaria%20de%20agendar%20uma%20visita%20ao%20Maren%20em%2012%2F12%2F2026%20e%20conhecer%20as%20unidades%20dispon%C3%ADveis." target="_blank" rel="noopener">Agende aqui</a>
+      </div>
     </dialog>
   </main>
 </body>
