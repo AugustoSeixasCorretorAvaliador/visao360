@@ -13,6 +13,8 @@ const sceneById = new Map(scenes.map(scene => [scene.id, scene]));
 const readableName = scene => scene.name[0] + scene.name.slice(1).toLocaleLowerCase('pt-BR');
 const clamp = (number, minimum, maximum) => Math.max(minimum, Math.min(maximum, number));
 
+const widestFov = 90;
+
 let activeScene;
 let activeImage;
 let requestedScene;
@@ -21,7 +23,7 @@ let renderPending = false;
 let hotspotButtons = [];
 let yaw = 0;
 let pitch = 0;
-let fov = 65;
+let fov = widestFov;
 let drag;
 let renderer;
 
@@ -166,7 +168,7 @@ function queueRender() {
 function resetView() {
   yaw = -(activeScene?.heading ?? Math.PI / 2);
   pitch = 0;
-  fov = 65;
+  fov = widestFov;
   queueRender();
 }
 
@@ -177,7 +179,7 @@ function move(horizontal, vertical) {
 }
 
 function zoom(amount) {
-  fov = clamp(fov + amount, 24, 90);
+  fov = clamp(fov + amount, 24, widestFov);
   queueRender();
 }
 
