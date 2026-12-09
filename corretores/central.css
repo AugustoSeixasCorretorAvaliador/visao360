@@ -1,0 +1,31 @@
+:root { font-family: system-ui, sans-serif; color: #15333b; background: #f5f7f4; line-height: 1.5; --blue: #102e39; --teal: #006862; --line: #d6e1dd; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.layout { width: min(1080px, calc(100% - 36px)); margin-inline: auto; }
+header { background: var(--blue); color: white; padding: 24px 0 38px; }
+header p { margin: .2rem 0 0; color: #e1efec; }
+.brand { margin-top: 20px; color: #f6d478; font-weight: 650; }
+.back { color: #e1efec; text-underline-offset: 3px; }
+h1, h2, h3 { line-height: 1.18; }
+h1 { font-size: clamp(2.05rem, 6vw, 3.5rem); margin: 6px 0 8px; letter-spacing: -.035em; }
+h2 { font-size: 1.42rem; margin: 0 0 16px; }
+h3 { font-size: 1rem; margin: 0; }
+nav { display: flex; gap: 18px; flex-wrap: wrap; padding: 16px 0; border-bottom: 1px solid var(--line); }
+nav a { color: var(--teal); font-weight: 650; text-underline-offset: 4px; }
+section { padding: 25px 0 12px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; }
+article { min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: white; padding: 14px; }
+article p { margin: 6px 0 12px; color: #466168; font-size: .91rem; }
+.actions, .video-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.video-heading { justify-content: space-between; margin: 17px 0 12px; }
+.primary, .secondary, .text-button { display: inline-flex; align-items: center; min-height: 39px; border: 1px solid var(--line); border-radius: 7px; padding: 5px 9px; background: #fff; color: var(--teal); font: inherit; font-size: .86rem; font-weight: 650; text-decoration: none; cursor: pointer; }
+.primary { background: var(--teal); color: white; border-color: var(--teal); }
+.text-button { border-color: transparent; }
+button[hidden] { display: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid #117b72; outline-offset: 2px; }
+dialog { width: min(94vw, 760px); border: 1px solid var(--line); border-radius: 14px; padding: 15px; color: inherit; }
+dialog::backdrop { background: #00191ed0; }
+dialog .video-heading, dialog h2 { margin: 0; }
+video { display: block; width: 100%; max-height: 75vh; margin-top: 12px; background: #111; }
+.status { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 1; background: var(--blue); color: #fff; padding: 8px 12px; border-radius: 7px; }
+footer { padding: 20px 0; color: #466168; font-size: .88rem; }

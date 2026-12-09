@@ -444,6 +444,9 @@ document.querySelector('#open-book').addEventListener('click', () => {
   showBookPage(bookPage);
   bookDialog.showModal();
 });
+if (new URLSearchParams(window.location.search).get('material') === 'ebook') {
+  document.querySelector('#open-book').click();
+}
 previousPage.addEventListener('click', () => showBookPage(bookPage - 1));
 nextPage.addEventListener('click', () => showBookPage(bookPage + 1));
 bookDialog.addEventListener('keydown', event => {
