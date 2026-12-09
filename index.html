@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HERO 360 | Maren</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="scenes.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <main class="tour" id="tour">
+    <section class="viewport" id="viewport" aria-label="Panorama interativo">
+      <canvas id="panorama" tabindex="0" aria-label="Panorama 360°. Use as setas para olhar e mais ou menos para ajustar o zoom."></canvas>
+      <div id="hotspots"></div>
+      <p id="status" role="status">Abrindo o passeio…</p>
+    </section>
+    <header>
+      <div class="brand"><strong>HERO<span>360</span></strong><small>Visita virtual</small></div>
+      <div class="actions">
+        <button id="original" type="button" disabled>Salvar JPG original</button>
+        <button id="fullscreen" type="button" hidden>Tela cheia</button>
+      </div>
+    </header>
+    <section class="controls" aria-label="Controles do passeio">
+      <div class="scene-line">
+        <div>
+          <p class="property">Maren · Piratininga</p>
+          <h1 id="scene-name">Sala de jantar</h1>
+        </div>
+        <div class="zoom" aria-label="Controles da vista">
+          <button type="button" id="zoom-out" aria-label="Afastar">−</button>
+          <button type="button" id="zoom-in" aria-label="Aproximar">+</button>
+          <button type="button" id="reset" aria-label="Voltar à vista inicial" title="Voltar à vista inicial">↺</button>
+        </div>
+      </div>
+      <nav id="scenes" aria-label="Ambientes"></nav>
+      <p class="footer"><span>Arraste para olhar. Toque nas setas para mudar de ambiente.</span><span>Imagens ilustrativas · Ramabe Construtora</span></p>
+    </section>
+  </main>
+</body>
+</html>
