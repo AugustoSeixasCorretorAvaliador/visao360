@@ -261,7 +261,9 @@ async function goTo(scene) {
   }
 }
 
-for (const scene of scenes) {
+const sceneButtonOrder = ['hPdZ7', 'hPdZL', 'hPdxB', 'hPdxr', 'hPZGb', 'hPZGZ', 'hPZG1', 'hPZGM', 'hPdZ4'];
+for (const id of sceneButtonOrder) {
+  const scene = sceneById.get(id);
   const button = document.createElement('button');
   button.type = 'button';
   button.dataset.scene = scene.id;
