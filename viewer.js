@@ -397,6 +397,11 @@ bookDialog.addEventListener('keydown', event => {
   showBookPage(bookPage + (event.key === 'ArrowLeft' ? -1 : 1));
 });
 
+for (const button of document.querySelectorAll('[data-info-dialog]')) {
+  const dialog = document.getElementById(button.dataset.infoDialog);
+  button.addEventListener('click', () => dialog.showModal());
+}
+
 new ResizeObserver(queueRender).observe(viewport);
 canvas.addEventListener('webglcontextlost', event => {
   event.preventDefault();

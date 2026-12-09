@@ -48,7 +48,7 @@ nav button[aria-current="true"] { background: #f6d76a; color: #17200b; border-co
 
 header { flex-wrap: wrap; row-gap: 8px; }
 .video-actions { flex-basis: 100%; flex-wrap: wrap; }
-#maren-video-dialog, #maren-book-dialog {
+#maren-video-dialog, #maren-book-dialog, .maren-info-dialog {
   width: min(94vw, 760px);
   max-height: 92dvh;
   padding: 12px;
@@ -57,7 +57,7 @@ header { flex-wrap: wrap; row-gap: 8px; }
   background: var(--surface);
   color: inherit;
 }
-#maren-video-dialog::backdrop, #maren-book-dialog::backdrop { background: #000b; }
+#maren-video-dialog::backdrop, #maren-book-dialog::backdrop, .maren-info-dialog::backdrop { background: #000b; }
 .video-heading {
   display: flex;
   justify-content: space-between;
@@ -88,3 +88,15 @@ header { flex-wrap: wrap; row-gap: 8px; }
   margin-top: 8px;
 }
 #book-progress { font-variant-numeric: tabular-nums; font-size: .85rem; }
+
+.maren-info-dialog { width: min(94vw, 940px); }
+.maren-info-dialog p { margin: 10px 0; }
+.maren-info-dialog img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.info-highlight { font-weight: 650; color: #f6d76a; }
+.info-links { margin: 12px 0; }
+.ficha-pages { display: grid; gap: 10px; }
+#maren-premio { width: min(94vw, 560px); }
+.maren-info-dialog .award-art { max-height: 70dvh; object-fit: contain; }
+@media (min-width: 700px) {
+  .ficha-pages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

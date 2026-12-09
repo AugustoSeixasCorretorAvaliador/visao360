@@ -9,9 +9,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="icons/maren-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/maren-192.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=ordem">
+  <link rel="stylesheet" href="style.css?v=materiais">
   <script defer src="scenes.js"></script>
-  <script defer src="viewer.js?v=book"></script>
+  <script defer src="viewer.js?v=materiais"></script>
 </head>
 <body>
   <main class="tour" id="tour">
@@ -31,7 +31,10 @@
         <button type="button" data-video="instrucional-2.mp4" aria-haspopup="dialog">Institucional 2</button>
         <button type="button" data-video="vista-real-304.mp4" aria-haspopup="dialog">Vista 304</button>
         <a href="https://publico.visimob.com/Clientes/RAMABE/V%C3%ADdeos%20VIstas%EF%80%A8/" target="_blank" rel="noopener noreferrer">Vistas diversas</a>
-        <button type="button" id="open-book" aria-haspopup="dialog">Book</button>
+        <button type="button" id="open-book" aria-haspopup="dialog">E-book</button>
+        <button type="button" data-info-dialog="maren-ficha" aria-haspopup="dialog">Ficha técnica</button>
+        <button type="button" data-info-dialog="maren-localizacao" aria-haspopup="dialog">Localização</button>
+        <button type="button" data-info-dialog="maren-premio" aria-haspopup="dialog">Prêmio ADEMI 2025</button>
       </div>
     </header>
     <section class="controls" aria-label="Controles do passeio">
@@ -71,6 +74,49 @@
         <output id="book-progress" aria-live="polite"></output>
         <button id="book-next" type="button">Próximo</button>
       </div>
+    </dialog>
+    <dialog id="maren-ficha" class="maren-info-dialog" aria-labelledby="maren-ficha-title">
+      <div class="video-heading">
+        <h2 id="maren-ficha-title">Ficha técnica</h2>
+        <form method="dialog" class="actions">
+          <button type="submit" autofocus>Fechar</button>
+        </form>
+      </div>
+      <div class="actions info-links">
+        <a href="materiais/ficha-tecnica.pdf" target="_blank" rel="noopener">Abrir ficha técnica em PDF</a>
+      </div>
+      <div class="ficha-pages">
+        <img src="materiais/ficha-tecnica-01.webp" width="1086" height="1536" loading="lazy"
+             alt="Ficha técnica do Maren com diferenciais, segurança, tecnologia e áreas de lazer">
+        <img src="materiais/ficha-tecnica-02.webp" width="1086" height="1536" loading="lazy"
+             alt="Tipologias e implantação do Maren, torre com 32 unidades">
+      </div>
+    </dialog>
+    <dialog id="maren-localizacao" class="maren-info-dialog" aria-labelledby="maren-localizacao-title">
+      <div class="video-heading">
+        <h2 id="maren-localizacao-title">Localização privilegiada</h2>
+        <form method="dialog" class="actions">
+          <button type="submit" autofocus>Fechar</button>
+        </form>
+      </div>
+      <p class="info-highlight">Apenas 32 unidades premium, a passos do mar.</p>
+      <p>Rua Comendador Thomaz Lima, 51, Piratininga, Niterói – RJ</p>
+      <img src="book/pagina-08.webp" width="1920" height="1080" loading="lazy"
+           alt="Mapa do entorno do Maren, próximo à Praia de Piratininga">
+      <div class="actions info-links">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Comendador%20Thomaz%20Lima%2C%2051%2C%20Piratininga%2C%20Niter%C3%B3i%20-%20RJ" target="_blank" rel="noopener">Abrir no mapa</a>
+      </div>
+    </dialog>
+    <dialog id="maren-premio" class="maren-info-dialog" aria-labelledby="maren-premio-title">
+      <div class="video-heading">
+        <h2 id="maren-premio-title">Prêmio ADEMI 2025</h2>
+        <form method="dialog" class="actions">
+          <button type="submit" autofocus>Fechar</button>
+        </form>
+      </div>
+      <p class="info-highlight">Maren by RAMABE, vencedor na categoria Luxo Pequeno Porte.</p>
+      <img class="award-art" src="materiais/premio-ademi-2025.webp" width="1080" height="1350" loading="lazy"
+           alt="Arte da RAMABE divulgando o prêmio Luxo Pequeno Porte de 2025 para o Maren">
     </dialog>
   </main>
 </body>
