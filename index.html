@@ -9,9 +9,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="icons/maren-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/maren-192.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=varanda">
+  <link rel="stylesheet" href="style.css?v=videos">
   <script defer src="scenes.js"></script>
-  <script defer src="viewer.js?v=foto"></script>
+  <script defer src="viewer.js?v=videos"></script>
 </head>
 <body>
   <main class="tour" id="tour">
@@ -25,6 +25,11 @@
       <div class="actions">
         <button id="save-photo" type="button" disabled>Salvar foto</button>
         <button id="fullscreen" type="button" hidden>Tela cheia</button>
+      </div>
+      <div class="actions video-actions" role="group" aria-label="Vídeos do Maren">
+        <button type="button" data-video="vista-real-304.mp4" aria-haspopup="dialog">Vista real 304</button>
+        <button type="button" data-video="instrucional-1.mp4" aria-haspopup="dialog">Instrucional 1</button>
+        <button type="button" data-video="instrucional-2.mp4" aria-haspopup="dialog">Instrucional 2</button>
       </div>
     </header>
     <section class="controls" aria-label="Controles do passeio">
@@ -42,6 +47,15 @@
       <nav id="scenes" aria-label="Ambientes"></nav>
       <p class="footer"><span>Arraste para olhar. Toque nas setas para mudar de ambiente.</span><span>Imagens ilustrativas · Ramabe Construtora</span></p>
     </section>
+    <dialog id="maren-video-dialog" aria-labelledby="maren-video-title">
+      <div class="video-heading">
+        <h2 id="maren-video-title"></h2>
+        <form method="dialog" class="actions">
+          <button type="submit" autofocus>Fechar</button>
+        </form>
+      </div>
+      <video id="maren-video" controls playsinline preload="none"></video>
+    </dialog>
   </main>
 </body>
 </html>

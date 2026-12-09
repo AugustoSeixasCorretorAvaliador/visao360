@@ -352,6 +352,22 @@ if (document.fullscreenEnabled) {
     fullscreen.textContent = document.fullscreenElement ? 'Sair da tela cheia' : 'Tela cheia';
   });
 }
+const videoDialog = document.querySelector('#maren-video-dialog');
+const marenVideo = document.querySelector('#maren-video');
+const videoTitle = document.querySelector('#maren-video-title');
+
+for (const button of document.querySelectorAll('.video-actions [data-video]')) {
+  button.addEventListener('click', () => {
+    videoTitle.textContent = button.textContent;
+    marenVideo.src = button.dataset.video;
+    videoDialog.showModal();
+    // Leave the native play control available if playback is blocked.
+    marenVideo.play().catch(() => {});
+  });
+}
+
+videoDialog.addEventListener('close', () => marenVideo.pause());
+
 new ResizeObserver(queueRender).observe(viewport);
 canvas.addEventListener('webglcontextlost', event => {
   event.preventDefault();

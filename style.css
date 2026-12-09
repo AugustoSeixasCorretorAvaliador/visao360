@@ -44,3 +44,30 @@ nav button[aria-current="true"] { background: #f6d76a; color: #17200b; border-co
   .hotspot { font-size: .73rem; padding-right: 9px; }
   .zoom button { width: 35px; }
 }
+
+header { flex-wrap: wrap; row-gap: 8px; }
+.video-actions { flex-basis: 100%; flex-wrap: wrap; }
+#maren-video-dialog {
+  width: min(94vw, 760px);
+  max-height: 92dvh;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: inherit;
+}
+#maren-video-dialog::backdrop { background: #000b; }
+.video-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.video-heading h2 { margin: 0; font-size: 1.1rem; }
+#maren-video {
+  display: block;
+  width: 100%;
+  max-height: min(76vh, 76dvh);
+  background: #000;
+}
