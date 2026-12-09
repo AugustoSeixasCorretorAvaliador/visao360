@@ -9,9 +9,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="icons/maren-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/maren-192.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=oportunidade">
+  <link rel="stylesheet" href="style.css?v=compacto">
   <script defer src="scenes.js"></script>
-  <script defer src="viewer.js?v=materiais"></script>
+  <script defer src="viewer.js?v=compacto"></script>
 </head>
 <body>
   <main class="tour" id="tour">
@@ -22,22 +22,22 @@
     </section>
     <header>
       <div class="brand"><strong>HERO<span>360</span></strong><small>Visita virtual</small></div>
-      <div class="actions">
-        <button id="save-photo" type="button" disabled>Salvar foto</button>
-        <button id="fullscreen" type="button" hidden>Tela cheia</button>
-      </div>
-      <div class="actions video-actions" role="group" aria-label="Materiais do Maren">
-        <button type="button" data-video="instrucional-1.mp4" aria-haspopup="dialog">Institucional 1</button>
-        <button type="button" data-video="instrucional-2.mp4" aria-haspopup="dialog">Institucional 2</button>
+      <div class="actions video-actions" role="group" aria-label="Vídeos e materiais do Maren">
+        <button type="button" data-video="instrucional-1.mp4" aria-haspopup="dialog" aria-label="Institucional 1"><span class="toolbar-label-full">Institucional 1</span><span class="toolbar-label-short" aria-hidden="true">Inst. 1</span></button>
+        <button type="button" data-video="instrucional-2.mp4" aria-haspopup="dialog" aria-label="Institucional 2"><span class="toolbar-label-full">Institucional 2</span><span class="toolbar-label-short" aria-hidden="true">Inst. 2</span></button>
         <button type="button" data-video="vista-real-304.mp4" aria-haspopup="dialog">Vista 304</button>
-        <a href="https://publico.visimob.com/Clientes/RAMABE/V%C3%ADdeos%20VIstas%EF%80%A8/" target="_blank" rel="noopener noreferrer">Vistas diversas</a>
+        <a href="https://publico.visimob.com/Clientes/RAMABE/V%C3%ADdeos%20VIstas%EF%80%A8/" target="_blank" rel="noopener noreferrer" aria-label="Vistas diversas"><span class="toolbar-label-full">Vistas diversas</span><span class="toolbar-label-short" aria-hidden="true">Vistas</span></a>
         <button type="button" id="open-book" aria-haspopup="dialog">E-book</button>
-        <button type="button" data-info-dialog="maren-ficha" aria-haspopup="dialog">Ficha técnica</button>
-        <button type="button" data-info-dialog="maren-localizacao" aria-haspopup="dialog">Localização</button>
+        <button type="button" data-info-dialog="maren-ficha" aria-haspopup="dialog" aria-label="Ficha técnica"><span class="toolbar-label-full">Ficha técnica</span><span class="toolbar-label-short" aria-hidden="true">Ficha</span></button>
+      </div>
+      <div class="actions more-actions" role="group" aria-label="Localização, visita e controles de visualização">
+        <button type="button" data-info-dialog="maren-localizacao" aria-haspopup="dialog" aria-label="Localização"><span class="toolbar-label-full">Localização</span><span class="toolbar-label-short" aria-hidden="true">Mapa</span></button>
         <div class="visit-actions">
-          <button type="button" data-info-dialog="maren-premio" aria-haspopup="dialog">Prêmio ADEMI 2025</button>
-          <button class="visit-opportunity" type="button" data-info-dialog="maren-visita" aria-haspopup="dialog">Oportunidade · 12/12</button>
+          <button type="button" data-info-dialog="maren-premio" aria-haspopup="dialog" aria-label="Prêmio ADEMI 2025"><span class="toolbar-label-full">Prêmio ADEMI 2025</span><span class="toolbar-label-short" aria-hidden="true">ADEMI 2025</span></button>
+          <button class="visit-opportunity" type="button" data-info-dialog="maren-visita" aria-haspopup="dialog" aria-label="Oportunidade de visita em 12 de dezembro"><span class="toolbar-label-full">Oportunidade · 12/12</span><span class="toolbar-label-short" aria-hidden="true">Oport. 12/12</span></button>
         </div>
+        <button id="save-photo" type="button" disabled aria-label="Salvar foto"><span class="toolbar-label-full">Salvar foto</span><span class="toolbar-label-short" aria-hidden="true">Salvar</span></button>
+        <button id="fullscreen" type="button" hidden aria-label="Tela cheia"><span class="toolbar-label-full">Tela cheia</span><span class="toolbar-label-short" aria-hidden="true">Tela</span></button>
       </div>
     </header>
     <section class="controls" aria-label="Controles do passeio">
@@ -53,7 +53,11 @@
         </div>
       </div>
       <nav id="scenes" aria-label="Ambientes"></nav>
-      <p class="footer"><span>Arraste para olhar. Toque nas setas para mudar de ambiente.</span><span>Imagens ilustrativas · Ramabe Construtora</span><span>Augusto Seixas – Corretor de Imóveis – CRECI 105921 – <a href="https://wa.me/5521985653880" target="_blank" rel="noopener" style="color: inherit; pointer-events: auto">Cel 📲 (21) 985653880</a></span></p>
+      <p class="footer">
+        <span>Arraste para olhar. Toque nas setas para navegar.</span>
+        <span>Imagens ilustrativas · Ramabe Construtora · Augusto Seixas</span>
+        <span>Corretor de Imóveis · CRECI 105921 · <a href="https://wa.me/5521985653880" target="_blank" rel="noopener">Cel 📲 (21) 985653880</a></span>
+      </p>
     </section>
     <dialog id="maren-video-dialog" aria-labelledby="maren-video-title">
       <div class="video-heading">

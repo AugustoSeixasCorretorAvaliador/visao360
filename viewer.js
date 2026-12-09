@@ -141,8 +141,8 @@ function render() {
 
   const camera = cameraFor(width, height);
   renderer.draw(camera);
-  const top = tour.querySelector('header').getBoundingClientRect().bottom - 20;
-  const bottom = tour.querySelector('.controls').getBoundingClientRect().top + 25;
+  const top = tour.querySelector('header').getBoundingClientRect().bottom - 8;
+  const bottom = tour.querySelector('.controls').getBoundingClientRect().top + 12;
   const origin = viewport.getBoundingClientRect().top;
   for (const {button, spot} of hotspotButtons) {
     const project = vector => spot.x * vector[0] + spot.y * vector[1] + spot.z * vector[2];
@@ -349,7 +349,11 @@ if (document.fullscreenEnabled) {
     }
   });
   document.addEventListener('fullscreenchange', () => {
-    fullscreen.textContent = document.fullscreenElement ? 'Sair da tela cheia' : 'Tela cheia';
+    const fullscreenActive = Boolean(document.fullscreenElement);
+    const label = fullscreenActive ? 'Sair da tela cheia' : 'Tela cheia';
+    fullscreen.setAttribute('aria-label', label);
+    fullscreen.querySelector('.toolbar-label-full').textContent = label;
+    fullscreen.querySelector('.toolbar-label-short').textContent = fullscreenActive ? 'Sair' : 'Tela';
   });
 }
 const videoDialog = document.querySelector('#maren-video-dialog');
@@ -358,7 +362,7 @@ const videoTitle = document.querySelector('#maren-video-title');
 
 for (const button of document.querySelectorAll('.video-actions [data-video]')) {
   button.addEventListener('click', () => {
-    videoTitle.textContent = button.textContent;
+    videoTitle.textContent = button.getAttribute('aria-label') ?? button.textContent;
     marenVideo.src = button.dataset.video;
     videoDialog.showModal();
     // Leave the native play control available if playback is blocked.

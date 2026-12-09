@@ -21,8 +21,8 @@ canvas:active { cursor: grabbing; }
 .hotspot[hidden] { display: none; }
 .hotspot .arrow { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: #17200b; background: var(--accent); font-size: 1.1rem; }
 #status { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); margin: 0; padding: 12px 17px; max-width: 85%; width: max-content; background: #171915ef; border-radius: 10px; text-align: center; }
-header { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px clamp(14px, 4vw, 48px) 40px; background: linear-gradient(#10130ed9, transparent); pointer-events: none; }
-.brand { display: grid; gap: 1px; }
+header { position: absolute; inset: 0 0 auto; display: grid; gap: 5px; padding: 10px clamp(14px, 4vw, 48px) 14px; background: linear-gradient(#10130ee6, #10130e95 65%, transparent); pointer-events: none; }
+.brand { display: flex; align-items: baseline; gap: 7px; }
 .brand strong { font-size: clamp(1.25rem, 3vw, 1.8rem); letter-spacing: -.07em; line-height: 1; }
 .brand span { color: var(--accent); margin-left: 3px; }
 .brand small { font-size: .71rem; color: #e5e8d7; }
@@ -38,16 +38,18 @@ h1 { margin: 0; font-size: clamp(1.45rem, 5vw, 2.8rem); line-height: 1.04; lette
 nav { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: thin; padding: 2px 1px 7px; pointer-events: auto; }
 nav button { flex: 0 0 auto; background: var(--surface); color: #f8f6ef; border: 1px solid var(--line); border-radius: 8px; min-height: 39px; padding: 8px 12px; font-size: .83rem; }
 nav button[aria-current="true"] { background: #f6d76a; color: #17200b; border-color: #f6d76a; font-weight: 650; }
-.footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 12px; margin: 4px 0 0; font-size: .72rem; color: #e0e1d1; }
+.footer { display: grid; gap: 1px; margin: 3px 0 0; font-size: .66rem; line-height: 1.2; color: #e0e1d1; }
+.footer a { color: inherit; pointer-events: auto; white-space: nowrap; }
 @media (max-width: 480px) {
-  header { padding-top: 12px; }
   .actions button, .actions a { font-size: .72rem; padding-inline: 7px; }
   .hotspot { font-size: .73rem; padding-right: 9px; }
   .zoom button { width: 35px; }
 }
 
-header { flex-wrap: wrap; row-gap: 8px; }
-.video-actions { flex-basis: 100%; flex-wrap: wrap; }
+.video-actions, .more-actions { gap: 5px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.video-actions > *, .more-actions > * { flex: 0 0 auto; white-space: nowrap; }
+header .actions button, header .actions a { min-height: 33px; padding: 4px 8px; font-size: .72rem; }
+.toolbar-label-short { display: none; }
 #maren-video-dialog, #maren-book-dialog, .maren-info-dialog {
   width: min(94vw, 760px);
   max-height: 92dvh;
@@ -144,3 +146,18 @@ header { flex-wrap: wrap; row-gap: 8px; }
   font-weight: 700;
 }
 #maren-visita { width: min(94vw, 530px); }
+
+@media (max-width: 560px) {
+  header { padding: 7px 10px 12px; gap: 4px; }
+  header .brand strong { font-size: 1.05rem; }
+  header .brand small { font-size: .62rem; }
+  .video-actions, .more-actions, .visit-actions { gap: 4px; }
+  header .actions button, header .actions a { min-height: 30px; padding: 3px 5px; font-size: .63rem; }
+  .toolbar-label-full { display: none; }
+  .toolbar-label-short { display: inline; }
+  .controls { padding-top: 24px; }
+  .scene-line { margin-bottom: 6px; }
+  nav { padding-bottom: 4px; gap: 5px; }
+  nav button { min-height: 33px; padding: 5px 8px; font-size: .72rem; }
+  .footer { font-size: clamp(.56rem, 2.3vw, .66rem); }
+}
