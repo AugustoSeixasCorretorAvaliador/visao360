@@ -6,7 +6,7 @@ const hotspots = document.querySelector('#hotspots');
 const status = document.querySelector('#status');
 const sceneName = document.querySelector('#scene-name');
 const sceneNav = document.querySelector('#scenes');
-const original = document.querySelector('#original');
+const savePhoto = document.querySelector('#save-photo');
 const fullscreen = document.querySelector('#fullscreen');
 const tour = document.querySelector('#tour');
 const sceneById = new Map(scenes.map(scene => [scene.id, scene]));
@@ -16,7 +16,6 @@ const clamp = (number, minimum, maximum) => Math.max(minimum, Math.min(maximum, 
 const widestFov = 90;
 
 let activeScene;
-let activeImage;
 let requestedScene;
 let loading = false;
 let renderPending = false;
@@ -229,6 +228,7 @@ async function goTo(scene) {
   requestedScene = scene;
   if (loading || scene === activeScene || !renderer) return;
   loading = true;
+  savePhoto.disabled = true;
   status.hidden = false;
   status.textContent = `Abrindo ${readableName(scene).toLocaleLowerCase('pt-BR')}…`;
   queueRender();
@@ -236,7 +236,6 @@ async function goTo(scene) {
     const image = await loadImage(scene);
     if (requestedScene !== scene) return;
     renderer.load(image);
-    activeImage = image;
     activeScene = scene;
     sceneName.textContent = readableName(scene);
     for (const button of sceneNav.children) {
@@ -246,13 +245,13 @@ async function goTo(scene) {
     sceneNav.scrollLeft = selected.offsetLeft - sceneNav.offsetLeft - (sceneNav.clientWidth - selected.clientWidth) / 2;
     showHotspots(scene);
     resetView();
-    original.disabled = false;
     status.hidden = true;
   } catch (error) {
     console.error(error);
     status.textContent = 'Não consegui abrir esta cena. Extraia todos os arquivos do ZIP e tente novamente.';
   } finally {
     loading = false;
+    savePhoto.disabled = !activeScene || !renderer;
     queueRender();
     if (requestedScene !== scene) {
       status.hidden = true;
@@ -300,12 +299,44 @@ canvas.addEventListener('keydown', event => {
 document.querySelector('#zoom-in').addEventListener('click', () => zoom(-7));
 document.querySelector('#zoom-out').addEventListener('click', () => zoom(7));
 document.querySelector('#reset').addEventListener('click', resetView);
-original.addEventListener('click', () => {
-  if (!activeImage) return;
-  const link = document.createElement('a');
-  link.href = activeImage.src;
-  link.download = `maren-${activeScene.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}-360.jpg`;
-  link.click();
+savePhoto.addEventListener('click', async () => {
+  if (!renderer || !activeScene || loading) return;
+
+  try {
+    // Redraw and read the WebGL buffer in the same task, before it is cleared.
+    render();
+    const jpeg = canvas.toDataURL('image/jpeg', 0.94);
+    const prefix = 'data:image/jpeg;base64,';
+    if (!jpeg.startsWith(prefix)) throw new Error('Captura JPG indisponível');
+
+    const bytes = Uint8Array.from(atob(jpeg.slice(prefix.length)), character => character.charCodeAt(0));
+    const sceneSlug = activeScene.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    const photo = new File([bytes], `maren-${sceneSlug}.jpg`, {type: 'image/jpeg'});
+    const shareData = {files: [photo]};
+
+    if (navigator.share && navigator.canShare?.(shareData)) {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+      }
+    }
+
+    const download = document.createElement('a');
+    const url = URL.createObjectURL(photo);
+    download.href = url;
+    download.download = photo.name;
+    document.body.append(download);
+    download.click();
+    download.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30_000);
+  } catch (error) {
+    console.error(error);
+    status.textContent = 'Não foi possível gerar a foto. Tente novamente.';
+    status.hidden = false;
+  }
 });
 if (document.fullscreenEnabled) {
   fullscreen.hidden = false;
@@ -325,6 +356,7 @@ new ResizeObserver(queueRender).observe(viewport);
 canvas.addEventListener('webglcontextlost', event => {
   event.preventDefault();
   renderer = undefined;
+  savePhoto.disabled = true;
   status.hidden = false;
   status.textContent = 'O navegador pausou os gráficos 360°. Reabra a página para continuar.';
 });
