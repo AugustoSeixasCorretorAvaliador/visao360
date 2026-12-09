@@ -368,6 +368,35 @@ for (const button of document.querySelectorAll('.video-actions [data-video]')) {
 
 videoDialog.addEventListener('close', () => marenVideo.pause());
 
+const bookDialog = document.querySelector('#maren-book-dialog');
+const bookSlide = document.querySelector('#maren-book-slide');
+const bookProgress = document.querySelector('#book-progress');
+const previousPage = document.querySelector('#book-prev');
+const nextPage = document.querySelector('#book-next');
+const bookPageCount = 48;
+let bookPage = 1;
+
+function showBookPage(page) {
+  bookPage = clamp(page, 1, bookPageCount);
+  bookSlide.src = `book/pagina-${String(bookPage).padStart(2, '0')}.webp`;
+  bookSlide.alt = `Página ${bookPage} do book do Maren`;
+  bookProgress.value = `${bookPage} / ${bookPageCount}`;
+  previousPage.disabled = bookPage === 1;
+  nextPage.disabled = bookPage === bookPageCount;
+}
+
+document.querySelector('#open-book').addEventListener('click', () => {
+  showBookPage(bookPage);
+  bookDialog.showModal();
+});
+previousPage.addEventListener('click', () => showBookPage(bookPage - 1));
+nextPage.addEventListener('click', () => showBookPage(bookPage + 1));
+bookDialog.addEventListener('keydown', event => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  showBookPage(bookPage + (event.key === 'ArrowLeft' ? -1 : 1));
+});
+
 new ResizeObserver(queueRender).observe(viewport);
 canvas.addEventListener('webglcontextlost', event => {
   event.preventDefault();
