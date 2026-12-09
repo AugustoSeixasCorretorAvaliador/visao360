@@ -359,18 +359,69 @@ if (document.fullscreenEnabled) {
 const videoDialog = document.querySelector('#maren-video-dialog');
 const marenVideo = document.querySelector('#maren-video');
 const videoTitle = document.querySelector('#maren-video-title');
+const panoramicMenu = document.querySelector('#panoramic-menu');
+const panoramicFiles = [
+  '201 Direito.mp4', '201 Esquerdo.mp4',
+  '204 Direito.mp4', '204 Esquerdo.mp4',
+  '205 Lado Esquerdo.mp4', '205 Quina.mp4',
+  '206 Quina esquerda.mp4', '206 Varanda Suite.mp4',
+  '304 Frente.mp4', '304 Lado direito.mp4',
+  '305 Lado Esquerdo.mp4', '305 Quina.mp4',
+  '306 Varanda Suite.mp4',
+  '405 varanda em L centro.mp4', '405 Varanda em L do lado esquerdo-.mp4',
+  '406 Varanda da Suite-.mp4', '406 Vista da Sala-.mp4',
+  '505 Lado Esquerdo-.mp4', '505 Lado direito.mp4'
+];
+let selectedPanoramic = 0;
+
+function playVideo(source) {
+  marenVideo.pause();
+  marenVideo.src = source;
+  // Leave the native play control available if playback is blocked.
+  marenVideo.play().catch(() => {});
+}
+
+function selectPanoramic(index) {
+  selectedPanoramic = index;
+  const selected = panoramicMenu.children[index];
+  videoTitle.textContent = `Vistas Panoramicas! · ${selected.textContent}`;
+  for (const [position, button] of [...panoramicMenu.children].entries()) {
+    button.setAttribute('aria-current', String(position === index));
+  }
+  playVideo(`materiais/${encodeURIComponent(panoramicFiles[index])}`);
+}
+
+for (const [index, file] of panoramicFiles.entries()) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = file.replace(/\.mp4$/i, '').replace(/-$/, '');
+  button.addEventListener('click', () => selectPanoramic(index));
+  panoramicMenu.append(button);
+}
+
+document.querySelector('#open-panoramic-views').addEventListener('click', () => {
+  panoramicMenu.hidden = false;
+  videoDialog.classList.add('panoramic-dialog');
+  videoDialog.showModal();
+  selectPanoramic(selectedPanoramic);
+  panoramicMenu.children[selectedPanoramic].scrollIntoView({block: 'nearest'});
+});
 
 for (const button of document.querySelectorAll('.video-actions [data-video]')) {
   button.addEventListener('click', () => {
     videoTitle.textContent = button.getAttribute('aria-label') ?? button.textContent;
-    marenVideo.src = button.dataset.video;
+    panoramicMenu.hidden = true;
+    videoDialog.classList.remove('panoramic-dialog');
     videoDialog.showModal();
-    // Leave the native play control available if playback is blocked.
-    marenVideo.play().catch(() => {});
+    playVideo(button.dataset.video);
   });
 }
 
-videoDialog.addEventListener('close', () => marenVideo.pause());
+videoDialog.addEventListener('close', () => {
+  marenVideo.pause();
+  marenVideo.removeAttribute('src');
+  marenVideo.load();
+});
 
 const bookDialog = document.querySelector('#maren-book-dialog');
 const bookSlide = document.querySelector('#maren-book-slide');

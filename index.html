@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HERO 360 | Maren</title>
+  <title>HERO.360° MAREN by Ramabe</title>
   <meta name="theme-color" content="#102e39">
   <meta name="apple-mobile-web-app-title" content="Maren 360">
   <link rel="apple-touch-icon" sizes="180x180" href="icons/maren-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/maren-192.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=tabela">
+  <link rel="stylesheet" href="style.css?v=vistas-panoramicas">
   <script defer src="scenes.js"></script>
-  <script defer src="viewer.js?v=compacto"></script>
+  <script defer src="viewer.js?v=vistas-panoramicas"></script>
 </head>
 <body>
   <main class="tour" id="tour">
@@ -21,12 +21,11 @@
       <p id="status" role="status">Abrindo o passeio…</p>
     </section>
     <header>
-      <div class="brand"><strong>HERO<span>360</span></strong><small>Visita virtual</small></div>
+      <div class="brand"><strong>HERO.<span>360°</span></strong><small>MAREN by Ramabe</small></div>
       <div class="actions video-actions" role="group" aria-label="Vídeos e materiais do Maren">
         <button type="button" data-video="instrucional-1.mp4" aria-haspopup="dialog" aria-label="Institucional 1"><span class="toolbar-label-full">Institucional 1</span><span class="toolbar-label-short" aria-hidden="true">Inst. 1</span></button>
         <button type="button" data-video="instrucional-2.mp4" aria-haspopup="dialog" aria-label="Institucional 2"><span class="toolbar-label-full">Institucional 2</span><span class="toolbar-label-short" aria-hidden="true">Inst. 2</span></button>
-        <button type="button" data-video="vista-real-304.mp4" aria-haspopup="dialog">Vista 304</button>
-        <a href="https://publico.visimob.com/Clientes/RAMABE/V%C3%ADdeos%20VIstas%EF%80%A8/" target="_blank" rel="noopener noreferrer" aria-label="Vistas diversas"><span class="toolbar-label-full">Vistas diversas</span><span class="toolbar-label-short" aria-hidden="true">Vistas</span></a>
+        <button type="button" id="open-panoramic-views" aria-haspopup="dialog">Vistas Panoramicas!</button>
         <button type="button" id="open-book" aria-haspopup="dialog">E-book</button>
         <button type="button" data-info-dialog="maren-ficha" aria-haspopup="dialog" aria-label="Ficha técnica"><span class="toolbar-label-full">Ficha técnica</span><span class="toolbar-label-short" aria-hidden="true">Ficha</span></button>
       </div>
@@ -66,7 +65,10 @@
           <button type="submit" autofocus>Fechar</button>
         </form>
       </div>
-      <video id="maren-video" controls playsinline preload="none"></video>
+      <div class="video-layout">
+        <nav id="panoramic-menu" aria-label="Escolher vista panorâmica" hidden></nav>
+        <video id="maren-video" controls playsinline preload="none"></video>
+      </div>
     </dialog>
     <dialog id="maren-book-dialog" aria-labelledby="maren-book-title">
       <div class="video-heading">

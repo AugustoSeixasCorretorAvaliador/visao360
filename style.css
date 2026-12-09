@@ -169,3 +169,19 @@ header .actions button, header .actions a { min-height: 33px; padding: 4px 8px; 
   color: #f8f6ef;
 }
 .visit-promo .visit-table:hover { border-color: #f6d76a; }
+
+.brand strong { letter-spacing: -.045em; }
+.brand span { margin-left: 0; }
+#maren-video-dialog.panoramic-dialog { width: min(96vw, 1180px); }
+.panoramic-dialog .video-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 12px; align-items: start; }
+#panoramic-menu { display: flex; flex-direction: column; gap: 5px; max-height: 70dvh; overflow-y: auto; overflow-x: hidden; padding: 2px 5px 2px 1px; }
+#panoramic-menu[hidden] { display: none; }
+#panoramic-menu button { flex: none; text-align: left; white-space: normal; min-height: 42px; }
+.panoramic-dialog #maren-video { min-width: 0; max-height: 70dvh; align-self: center; }
+@media (max-width: 560px) {
+  .panoramic-dialog .video-layout { grid-template-columns: minmax(110px, 34%) minmax(0, 1fr); gap: 7px; }
+  #panoramic-menu { max-height: 65dvh; }
+  #panoramic-menu button { font-size: .7rem; padding: 7px 6px; }
+  .panoramic-dialog #maren-video { max-height: 65dvh; }
+  .panoramic-dialog .video-heading h2 { font-size: .9rem; }
+}
