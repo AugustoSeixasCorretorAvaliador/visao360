@@ -338,34 +338,41 @@ savePhoto.addEventListener('click', async () => {
     status.hidden = false;
   }
 });
-if (document.fullscreenEnabled) {
-  const exitFullscreen = document.querySelector('#exit-fullscreen');
-  fullscreen.hidden = false;
-  fullscreen.addEventListener('click', async () => {
+const exitFullscreen = document.querySelector('#exit-fullscreen');
+
+function setImmersiveMode(active) {
+  if (tour.classList.contains('is-immersive') === active) return;
+  tour.classList.toggle('is-immersive', active);
+  exitFullscreen.hidden = !active;
+  (active ? canvas : fullscreen).focus({preventScroll: true});
+}
+
+fullscreen.addEventListener('click', async () => {
+  if (document.fullscreenEnabled && typeof tour.requestFullscreen === 'function') {
     try {
       await tour.requestFullscreen();
+      return;
     } catch (error) {
-      console.error(error);
+      console.debug('Tela cheia nativa indisponível:', error);
     }
-  });
-  exitFullscreen.addEventListener('click', async () => {
-    try {
-      await document.exitFullscreen();
-    } catch (error) {
-      console.error(error);
-    }
-  });
-  document.addEventListener('fullscreenchange', () => {
-    const fullscreenActive = document.fullscreenElement === tour;
-    if (fullscreenActive) {
-      exitFullscreen.hidden = false;
-      canvas.focus();
-    } else if (!exitFullscreen.hidden) {
-      exitFullscreen.hidden = true;
-      fullscreen.focus();
-    }
-  });
-}
+  }
+  setImmersiveMode(true);
+});
+
+exitFullscreen.addEventListener('click', async () => {
+  if (document.fullscreenElement === tour) {
+    await document.exitFullscreen();
+  } else {
+    setImmersiveMode(false);
+  }
+});
+
+document.addEventListener('fullscreenchange', () => {
+  setImmersiveMode(document.fullscreenElement === tour);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !document.fullscreenElement) setImmersiveMode(false);
+});
 const videoDialog = document.querySelector('#maren-video-dialog');
 const marenVideo = document.querySelector('#maren-video');
 const videoTitle = document.querySelector('#maren-video-title');

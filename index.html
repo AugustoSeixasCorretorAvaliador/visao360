@@ -9,9 +9,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="icons/maren-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/maren-192.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=tela-cheia">
+  <link rel="stylesheet" href="style.css?v=tela-cheia-ios">
   <script defer src="scenes.js"></script>
-  <script defer src="viewer.js?v=tela-cheia"></script>
+  <script defer src="viewer.js?v=tela-cheia-ios"></script>
 </head>
 <body>
   <main class="tour" id="tour">
@@ -22,6 +22,9 @@
     </section>
     <header>
       <div class="brand"><strong>HERO.<span>360°</span></strong><small>MAREN by Ramabe</small></div>
+      <div class="actions fullscreen-action">
+        <button id="fullscreen" type="button" aria-label="Tela cheia">Tela cheia</button>
+      </div>
       <button class="brand" id="exit-fullscreen" type="button" hidden aria-label="HERO.360° MAREN by Ramabe — sair da tela cheia" title="Sair da tela cheia"><strong>HERO.<span>360°</span></strong><small>MAREN by Ramabe</small></button>
       <div class="actions video-actions" role="group" aria-label="Vídeos e materiais do Maren">
         <button type="button" data-video="instrucional-1.mp4" aria-haspopup="dialog" aria-label="Institucional 1"><span class="toolbar-label-full">Institucional 1</span><span class="toolbar-label-short" aria-hidden="true">Inst. 1</span></button>
@@ -40,7 +43,6 @@
         <a class="property-return" href="https://hero.ia.br/imoveis/" aria-label="Voltar ao HERO.imoveis" title="Voltar ao HERO.imoveis">
           <img src="icons/hero-imoveis.webp" alt="" width="32" height="32">
         </a>
-        <button id="fullscreen" type="button" hidden aria-label="Tela cheia"><span class="toolbar-label-full">Tela cheia</span><span class="toolbar-label-short" aria-hidden="true">Tela</span></button>
       </div>
     </header>
     <section class="controls" aria-label="Controles do passeio">
