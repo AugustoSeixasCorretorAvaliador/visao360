@@ -339,21 +339,31 @@ savePhoto.addEventListener('click', async () => {
   }
 });
 if (document.fullscreenEnabled) {
+  const exitFullscreen = document.querySelector('#exit-fullscreen');
   fullscreen.hidden = false;
   fullscreen.addEventListener('click', async () => {
     try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else await tour.requestFullscreen();
+      await tour.requestFullscreen();
+    } catch (error) {
+      console.error(error);
+    }
+  });
+  exitFullscreen.addEventListener('click', async () => {
+    try {
+      await document.exitFullscreen();
     } catch (error) {
       console.error(error);
     }
   });
   document.addEventListener('fullscreenchange', () => {
-    const fullscreenActive = Boolean(document.fullscreenElement);
-    const label = fullscreenActive ? 'Sair da tela cheia' : 'Tela cheia';
-    fullscreen.setAttribute('aria-label', label);
-    fullscreen.querySelector('.toolbar-label-full').textContent = label;
-    fullscreen.querySelector('.toolbar-label-short').textContent = fullscreenActive ? 'Sair' : 'Tela';
+    const fullscreenActive = document.fullscreenElement === tour;
+    if (fullscreenActive) {
+      exitFullscreen.hidden = false;
+      canvas.focus();
+    } else if (!exitFullscreen.hidden) {
+      exitFullscreen.hidden = true;
+      fullscreen.focus();
+    }
   });
 }
 const videoDialog = document.querySelector('#maren-video-dialog');

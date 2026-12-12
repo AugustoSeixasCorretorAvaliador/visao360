@@ -186,6 +186,25 @@ header .actions .property-return {
 
 .brand strong { letter-spacing: -.045em; }
 .brand span { margin-left: 0; }
+#exit-fullscreen[hidden] { display: none; }
+.tour:fullscreen { min-height: 0; }
+.tour:fullscreen header { display: flex; align-items: center; justify-content: space-between; }
+.tour:fullscreen header .brand:not(#exit-fullscreen),
+.tour:fullscreen .video-actions,
+.tour:fullscreen .more-actions > :not(#save-photo),
+.tour:fullscreen .scene-line > :not(.zoom),
+.tour:fullscreen #scenes,
+.tour:fullscreen .footer,
+.tour:fullscreen #hotspots { display: none; }
+#exit-fullscreen {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 4px 0;
+  pointer-events: auto;
+}
+.tour:fullscreen .controls { padding-top: 12px; background: linear-gradient(transparent, #141710b0); }
+.tour:fullscreen .scene-line { justify-content: flex-end; margin-bottom: 0; }
 #maren-video-dialog.panoramic-dialog { width: min(96vw, 1180px); }
 .panoramic-dialog .video-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 12px; align-items: start; }
 #panoramic-menu { display: flex; flex-direction: column; gap: 5px; max-height: 70dvh; overflow-y: auto; overflow-x: hidden; padding: 2px 5px 2px 1px; }
