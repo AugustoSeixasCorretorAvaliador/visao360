@@ -49,6 +49,20 @@ nav button[aria-current="true"] { background: #f6d76a; color: #17200b; border-co
 .video-actions, .more-actions { gap: 5px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 .video-actions > *, .more-actions > * { flex: 0 0 auto; white-space: nowrap; }
 header .actions button, header .actions a { min-height: 33px; padding: 4px 8px; font-size: .72rem; }
+header .actions .property-return {
+  width: 36px;
+  min-height: 33px;
+  justify-content: center;
+  padding: 0;
+  overflow: hidden;
+  background: #0c3740;
+}
+.property-return img {
+  display: block;
+  width: 32px;
+  height: 32px;
+  transform: scale(1.48);
+}
 .toolbar-label-short { display: none; }
 #maren-video-dialog, #maren-book-dialog, .maren-info-dialog {
   width: min(94vw, 760px);
