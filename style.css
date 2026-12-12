@@ -198,8 +198,7 @@ header .actions .property-return {
 .tour.is-immersive .more-actions > :not(#save-photo),
 .tour.is-immersive .scene-line > :not(.zoom),
 .tour.is-immersive #scenes,
-.tour.is-immersive .footer,
-.tour.is-immersive #hotspots { display: none; }
+.tour.is-immersive .footer { display: none; }
 #exit-fullscreen {
   border: 0;
   background: transparent;
